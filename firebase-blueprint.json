@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated player's customizable avatar appearance, progression stats, and unlocked wardrobe items.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Player handle displayed above avatar." },
+        "bio": { "type": "string", "description": "Short player status or vibe bio." },
+        "level": { "type": "integer", "description": "Player exploration level." },
+        "xp": { "type": "integer", "description": "Accumulated experience points." },
+        "coins": { "type": "integer", "description": "Vibe Coins currency earned at real-world hubs." },
+        "kudos": { "type": "integer", "description": "Social likes received from other players." },
+        "spotsVisited": { "type": "integer", "description": "Total real-world hub check-ins." },
+        "skinTone": { "type": "string", "description": "Avatar skin tone identifier." },
+        "hairStyle": { "type": "string", "enum": ["waves", "spiky", "bob", "bun", "fade", "twintails"] },
+        "hairColor": { "type": "string", "description": "Avatar hair hex color." },
+        "eyeColor": { "type": "string", "description": "Avatar eye hex color." },
+        "outfitId": { "type": "string", "description": "Equipped outfit item ID." },
+        "accessoryId": { "type": "string", "description": "Equipped head/face accessory ID." },
+        "auraId": { "type": "string", "description": "Equipped floor aura effect ID." },
+        "unlockedItems": { "type": "array", "description": "Owned wardrobe item IDs (max 60)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "level", "xp", "coins", "kudos", "spotsVisited", "skinTone", "hairStyle", "hairColor", "eyeColor", "outfitId", "accessoryId", "auraId", "unlockedItems", "createdAt", "updatedAt"]
+    },
+    "HubCheckin": {
+      "title": "HubCheckin",
+      "description": "Passport stamp log of real-world hub check-ins for a player.",
+      "type": "object",
+      "properties": {
+        "hubId": { "type": "string", "description": "ID of the visited hub." },
+        "hubName": { "type": "string", "description": "Display name of the hub." },
+        "category": { "type": "string", "enum": ["ROOFTOP", "PARK", "BOARDWALK"] },
+        "rewardCoins": { "type": "integer", "description": "Coins earned during check-in." },
+        "rewardXp": { "type": "integer", "description": "XP earned during check-in." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on check-in." }
+      },
+      "required": ["hubId", "hubName", "category", "rewardCoins", "rewardXp", "createdAt"]
+    },
+    "FriendConnection": {
+      "title": "FriendConnection",
+      "description": "Saved friend avatar snapshot met inside a real-world 3D space.",
+      "type": "object",
+      "properties": {
+        "friendUid": { "type": "string", "description": "Firebase Auth UID of the friend." },
+        "displayName": { "type": "string", "description": "Friend display name." },
+        "skinTone": { "type": "string" },
+        "hairStyle": { "type": "string" },
+        "hairColor": { "type": "string" },
+        "outfitId": { "type": "string" },
+        "accessoryId": { "type": "string" },
+        "lastHubName": { "type": "string", "description": "Hub where the players connected." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when added." }
+      },
+      "required": ["friendUid", "displayName", "skinTone", "hairStyle", "hairColor", "outfitId", "accessoryId", "lastHubName", "createdAt"]
+    },
+    "SocialHub": {
+      "title": "SocialHub",
+      "description": "Public real-world location hangout hub representing an interactive 3D room.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string", "description": "UID of the player who dropped this hub." },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "name": { "type": "string", "description": "Venue title." },
+        "description": { "type": "string", "description": "Short hangout description." },
+        "category": { "type": "string", "enum": ["ROOFTOP", "PARK", "BOARDWALK"] },
+        "latitude": { "type": "number", "description": "Real-world latitude coordinate." },
+        "longitude": { "type": "number", "description": "Real-world longitude coordinate." },
+        "cityLabel": { "type": "string", "description": "Neighborhood or area label." },
+        "vibeTag": { "type": "string", "description": "Short mood tag." },
+        "featured": { "type": "boolean", "description": "Whether this hub is highlighted." },
+        "visitCount": { "type": "integer", "description": "Total check-ins at this hub." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["creatorId", "visibility", "name", "description", "category", "latitude", "longitude", "cityLabel", "vibeTag", "featured", "visitCount", "createdAt", "updatedAt"]
+    },
+    "RoomOccupant": {
+      "title": "RoomOccupant",
+      "description": "Real-time avatar presence and 3D floor coordinates inside a hub.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the avatar owner." },
+        "hubId": { "type": "string", "description": "Parent hub document ID." },
+        "displayName": { "type": "string" },
+        "skinTone": { "type": "string" },
+        "hairStyle": { "type": "string", "enum": ["waves", "spiky", "bob", "bun", "fade", "twintails"] },
+        "hairColor": { "type": "string" },
+        "eyeColor": { "type": "string" },
+        "outfitId": { "type": "string" },
+        "accessoryId": { "type": "string" },
+        "auraId": { "type": "string" },
+        "posX": { "type": "number", "description": "Normalized horizontal room position." },
+        "posY": { "type": "number", "description": "Normalized depth position on 3D floor." },
+        "emote": { "type": "string", "enum": ["none", "wave", "dance", "heart", "laugh", "sparkle", "spin"] },
+        "lastBubble": { "type": "string", "description": "Latest floating speech bubble line." },
+        "kudosCount": { "type": "integer", "description": "Kudos received in this room." },
+        "active": { "type": "boolean", "description": "Whether player is actively standing in room." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on entry." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last move/emote." }
+      },
+      "required": ["userId", "hubId", "displayName", "skinTone", "hairStyle", "hairColor", "eyeColor", "outfitId", "accessoryId", "auraId", "posX", "posY", "emote", "lastBubble", "kudosCount", "active", "createdAt", "updatedAt"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Live chat or emote log message posted inside a 3D hub room.",
+      "type": "object",
+      "properties": {
+        "hubId": { "type": "string", "description": "Parent hub document ID." },
+        "senderId": { "type": "string", "description": "Firebase Auth UID of sender." },
+        "senderName": { "type": "string", "description": "Display handle of sender." },
+        "senderAccent": { "type": "string", "description": "Hex color accent for message bubble." },
+        "text": { "type": "string", "description": "Message text content." },
+        "messageType": { "type": "string", "enum": ["CHAT", "EMOTE", "JOIN"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when posted." }
+      },
+      "required": ["hubId", "senderId", "senderName", "senderAccent", "text", "messageType", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated player avatar profile, wardrobe, and progression."
+    },
+    "/users/{userId}/checkins/{checkinId}": {
+      "schema": { "$ref": "#/entities/HubCheckin" },
+      "description": "Owner-isolated check-in passport stamps."
+    },
+    "/users/{userId}/friends/{friendId}": {
+      "schema": { "$ref": "#/entities/FriendConnection" },
+      "description": "Owner-isolated saved friends met in 3D hubs."
+    },
+    "/hubs/{hubId}": {
+      "schema": { "$ref": "#/entities/SocialHub" },
+      "description": "Public real-world location hangout spots."
+    },
+    "/hubs/{hubId}/occupants/{occupantId}": {
+      "schema": { "$ref": "#/entities/RoomOccupant" },
+      "description": "Live multiplayer avatar positions and emotes inside a hub."
+    },
+    "/hubs/{hubId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomMessage" },
+      "description": "Real-time chat and emote messages inside a hub."
+    }
+  }
+}

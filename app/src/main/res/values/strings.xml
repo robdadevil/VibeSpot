@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">VibeSpot</string>
+    <string name="tagline">Real-world 3D hangout hubs &amp; custom avatars</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="tab_world">World</string>
+    <string name="tab_studio">Studio</string>
+    <string name="tab_social">Social</string>
+    <string name="create_spot">Drop Spot</string>
+    <string name="enter_space">Enter 3D Space</string>
+    <string name="enable_gps">Enable GPS</string>
+    <string name="gps_live">Live GPS</string>
+    <string name="gps_city_mode">Explore Mode</string>
+    <string name="send_message_hint">Say something in the room…</string>
+    <string name="save_look">Save Look</string>
+    <string name="add_friend">Add Friend</string>
+    <string name="send_kudos">Kudos +1</string>
+    <string name="create_from_photos">From Photos (4+)</string>
+    <string name="photo_avatar_title">Photo to 3D Avatar</string>
+</resources>

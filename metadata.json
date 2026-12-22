@@ -1,0 +1,6 @@
+{
+  "name": "VibeSpot",
+  "description": "Explore real-world locations as customizable 3D avatars, join live social hangouts, collect outfits, and connect with nearby friends.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
